@@ -33,6 +33,7 @@ Renders novos de uma peça: ajuste a lista em `fonte/assets_pecas.py` e rode `py
 ## Atualização de 17/12, fim da tarde
 
 - Voltaram as telas que explicam as peças e o sistema: objetivo, por que agora, insight, momentos, problema, Experiência em Camadas, enxoval, modularidade, clusters, Códice, realidade aumentada, gestão de campo, medição e piloto. Agora são 24 telas.
-- Giro da ponta refeito a partir dos PNG originais do MODO, com ruído limpo só no teto e no piso escuros (`fonte/limpa_giro.py` e depois `giro_limpo()` em `fonte/assets_pecas.py`), em WebP q92.
+- Giro da ponta refeito a partir dos PNG originais do MODO (900 × 720, tamanho nativo), com limpeza leve de ruído só no fundo escuro, fora da silhueta da peça (`fonte/limpa_leve.py`), em WebP q94. Fotos da ponta e do chão refeitas dos renders originais com a mesma limpeza.
+- Player: cada quadro só é desenhado depois de decodificado por inteiro (bitmap), o canvas usa o tamanho real dos quadros e nunca aparece maior que o nativo na tela. O giro de 1600 × 1280 entra só trocando os arquivos.
 - Ponta ganhou o modo "Troca do miolo": `assets/slots/ponta-troca.webp`, fusão entre os renders R06 com aplique e R06 T1 com prateleiras, mesma câmera.
 - Enxoval com renders: `assets/slots/render-ponta-gondola.webp` e `render-display-chao.webp` (600 × 760).
