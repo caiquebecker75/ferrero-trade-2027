@@ -46,7 +46,7 @@
     bts.forEach((b,k)=>b.addEventListener('click',e=>{e.stopPropagation();st.para();mostra(k);}));
     mostra(0);return st;
   });
-  function iniciaTimers(t){grupos.forEach(st=>{if(t.contains(st.g)&&!st.parado){st.mostra(0);st.agenda();}else clearTimeout(st.timer);});}
+  function iniciaTimers(t){grupos.forEach(st=>{if(t.contains(st.g)){const k=html.dataset.dir==='-1'?st.bts.length-1:0;st.mostra(k);if(!st.parado&&k===0)st.agenda();}else clearTimeout(st.timer);});}
   /* o primeiro clique de verdade dentro da tela para os temporizadores dela */
   telas.forEach(t=>t.addEventListener('pointerdown',()=>grupos.forEach(st=>{if(t.contains(st.g))st.para();})));
 
@@ -56,7 +56,7 @@
 
   const wipe=$('#wipe');let trocando=false;
   function ir(n){
-    n=Math.max(0,Math.min(total-1,n));if(n===atual||trocando)return;
+    n=Math.max(0,Math.min(total-1,n));if(n===atual||trocando)return;html.dataset.dir=n>atual?'1':'-1';
     if(atual<0||modoPdf||html.classList.contains('cel')||matchMedia('(prefers-reduced-motion:reduce)').matches){troca(n);return;}
     trocando=true;const cap=telas[n].classList.contains('cap');
     wipe.classList.remove('vai','capitulo');void wipe.offsetWidth;wipe.classList.toggle('capitulo',cap);wipe.classList.add('vai');stage.classList.add('cine');
@@ -84,8 +84,14 @@
   }
   function mostrarFala(){const r=telas[atual].querySelector('aside.roteiro');fala.textContent=r?r.textContent.trim():'';fala.classList.toggle('on',verFala&&!!fala.textContent);}
 
-  $('#ant').addEventListener('click',e=>{e.stopPropagation();ir(atual-1);});
-  $('#prox').addEventListener('click',e=>{e.stopPropagation();ir(atual+1);});
+  /* avançar: primeiro os botões da tela (modos das peças, abas), depois a página */
+  function avanca(d){const t=telas[atual];
+    if(t&&!modoPdf&&!html.classList.contains('cel')){
+      if(t.__passo&&t.__passo(d))return;
+      const st=grupos.find(s=>t.contains(s.g));if(st){const k=st.i+d;if(k>=0&&k<st.bts.length){st.para();st.mostra(k);return;}}}
+    ir(atual+d);}
+  $('#ant').addEventListener('click',e=>{e.stopPropagation();avanca(-1);});
+  $('#prox').addEventListener('click',e=>{e.stopPropagation();avanca(1);});
   $$('[data-ir]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const v=b.dataset.ir,n=isNaN(+v)?telas.findIndex(t=>t.dataset.titulo===v):+v;if(n>=0)ir(n);}));
   addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1),10);if(!isNaN(n))ir(n-1);});
 
@@ -106,8 +112,8 @@
   addEventListener('keydown',e=>{
     if(caixa.classList.contains('aberta')){if(e.key==='Escape')caixa.classList.remove('aberta');return;}
     if(sum.classList.contains('aberto')){if(e.key==='Escape'||e.key==='m'||e.key==='M')sum.classList.remove('aberto');return;}
-    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();ir(atual+1);}
-    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();ir(atual-1);}
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();avanca(1);}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();avanca(-1);}
     else if(e.key==='Home')ir(0);else if(e.key==='End')ir(total-1);
     else if('nNrR'.includes(e.key)&&e.key.length===1){verFala=!verFala;mostrarFala();}
     else if(e.key==='m'||e.key==='M')sum.classList.add('aberto');

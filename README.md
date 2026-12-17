@@ -46,3 +46,9 @@ Renders novos de uma peça: ajuste a lista em `fonte/assets_pecas.py` e rode `py
 - Modularidade com a animação da troca do miolo da ponta; kit de gôndola com o render real do stopper.
 - Enxoval: cada card leva à tela da peça (`data-ir` aceita o título da tela); "Régua" virou "Faixa-stopper".
 - Telas tiradas do deck ficam em `src/_fora/` (KV, Códice, AR).
+
+## Rodada 17/12 · 18h20
+- "Próximo" (seta, espaço, botão) passa primeiro pelos botões da tela (modos das peças e abas) e só depois muda a página; "Anterior" volta pelo mesmo caminho e entra na tela pelo último botão.
+- Ponta: Giro, Troca do miolo, Fotos. Chão: Troca das laterais (MP4 da R03), Fotos (7 renders da R03). Giro do chão a renderizar.
+- Kit de gôndola com os renders aprovados da PREVIA-01 (close + vista na gôndola, as duas ampliam). O PNG do stopper fica só na tela do QR.
+- Modularidade mostra o display de chão com a troca da lateral.
