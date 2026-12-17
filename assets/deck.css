@@ -1095,3 +1095,9 @@ html.cel,html.cel body{height:auto;overflow-x:hidden;overflow-y:auto;background:
 .cel .fm-acoes{flex-wrap:wrap}
 
 .cel .cp .c1-acoes{flex-direction:column;align-items:flex-start;gap:14px}
+
+/* ponta: legenda da troca do miolo */
+.pc .pt-leg{position:absolute;left:24px;bottom:24px;z-index:4;display:none;align-items:center;gap:10px;padding:10px 16px;border:1px solid rgba(212,175,106,.35);border-radius:999px;background:rgba(12,7,4,.72);backdrop-filter:blur(6px);font:500 13px/1 var(--sans,inherit);color:#efe2c4;letter-spacing:.02em}
+.pc .pt-leg b{font-weight:600;color:#d4af6a;text-transform:uppercase;letter-spacing:.14em;font-size:11px;margin-right:4px}
+.pc .pt-leg i{font-style:normal;color:#d4af6a;font-size:16px}
+.pc .m6-palco.troca .pt-leg{display:flex}

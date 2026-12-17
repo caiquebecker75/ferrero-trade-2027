@@ -29,3 +29,10 @@ Renders novos de uma peça: ajuste a lista em `fonte/assets_pecas.py` e rode `py
 - Montar: `python3 fonte/build.py` (gera `index.html`, `assets/deck.*` e `versao.txt`, e confere travessão).
 - `?pdf=1` congela as telas para captura. Teclas: setas navegam, M abre o sumário, N mostra o roteiro de fala.
 - Logo: medalhão oficial em alta (3581 px, objeto "Ferrero" da CAPA.psd). Não há versão vetorial no Drive do job; se a Ferrero mandar o .ai/.svg, troque `assets/marca/medalhao*.webp`.
+
+## Atualização de 17/12, fim da tarde
+
+- Voltaram as telas que explicam as peças e o sistema: objetivo, por que agora, insight, momentos, problema, Experiência em Camadas, enxoval, modularidade, clusters, Códice, realidade aumentada, gestão de campo, medição e piloto. Agora são 24 telas.
+- Giro da ponta refeito a partir dos PNG originais do MODO, com ruído limpo só no teto e no piso escuros (`fonte/limpa_giro.py` e depois `giro_limpo()` em `fonte/assets_pecas.py`), em WebP q92.
+- Ponta ganhou o modo "Troca do miolo": `assets/slots/ponta-troca.webp`, fusão entre os renders R06 com aplique e R06 T1 com prateleiras, mesma câmera.
+- Enxoval com renders: `assets/slots/render-ponta-gondola.webp` e `render-display-chao.webp` (600 × 760).

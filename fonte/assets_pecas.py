@@ -83,6 +83,16 @@ def fotos(lista, dest):
         print('  ', f.name, '->', f'f{k}.webp', im.size)
 
 
+def giro_limpo(pasta, dest):
+    """Quadros PNG originais do MODO já limpos por fonte/limpa_giro.py (ruído só nas áreas escuras), em vaivem, WebP q92."""
+    fs = sorted(pathlib.Path(pasta).glob('g[0-9][0-9][0-9].png')); n = len(fs)
+    ordem = list(range(n)) + list(range(n - 2, 0, -1))
+    ims = [Image.open(f).convert('RGB').resize((900, 720), Image.LANCZOS) for f in fs]
+    for k, i in enumerate(ordem):
+        ims[i].save(dest / f'g{k:03d}.webp', 'WEBP', quality=92, method=5)
+    print('  giro limpo', len(ordem), 'quadros')
+
+
 def pecas():
     P = R / 'assets/pecas'
     print('ponta de gôndola R06')
