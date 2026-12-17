@@ -62,3 +62,5 @@ Renders novos de uma peça: ajuste a lista em `fonte/assets_pecas.py` e rode `py
 - Gerado por scratchpad/scripts/assets_validacao.py e telas_validacao.py, com a limpeza leve de fonte/limpa_leve.py.
 - Chão: a vista de três quartos com a lateral Ao Leite (C1) passa a ser a 1ª foto e o card do enxoval; a frente (C2) vira a 2ª. Manter essa ordem nas fotos limpas.
 - Todas as peças abrem no três quartos esquerda: ilha (I1, com o móvel centralizado e menos teto), balcão (B1, também no card), chão (C1), ponta (fotos 1 e 8, card e giro deslocado para abrir no quadro 20 do vaivém).
+- Ilha: fotos 1 a 3 e card com os renders r13 (móvel centralizado, menos teto), PNG com alfa composto sobre preto.
+- AR: cada tela de peça tem o QR da peça (bloco clicável, abre https://projetos.75lab.com.br/ar/ferrero-trade-2027/?modelo=ponta|chao|ilha|balcao). O enxoval tem o QR geral das quatro peças. QRs em assets/ar/, copiados de ~/Documents/GitHub/ar/ferrero-trade-2027/.

@@ -298,3 +298,21 @@
 .md2-video.cheio>video{top:-50%;bottom:auto;height:160.71%}
 /* palco do chão: mostra 250 a 860 px */
 .pc .m6-anim.cheio>video{top:-40.98%;bottom:auto;height:147.54%}
+
+/* AR: QR da peça, clicável, no lugar do "em produção" */
+.pc .m6-ar{margin-top:auto;flex:none;display:grid;grid-template-columns:104px 1fr;grid-template-rows:auto auto;column-gap:18px;align-items:center;padding:12px 18px 12px 12px;border-radius:14px;
+  background:linear-gradient(120deg,rgba(214,186,120,.16),rgba(214,186,120,.05));border:1px solid rgba(214,186,120,.45);color:#F6EFE3;text-decoration:none;transition:transform .3s,border-color .3s,background .3s}
+.pc .m6-ar:hover{transform:translateY(-3px);border-color:rgba(232,206,140,.9);background:linear-gradient(120deg,rgba(214,186,120,.24),rgba(214,186,120,.08))}
+.pc .m6-ar img{grid-row:1/3;width:104px;height:104px;padding:7px;border-radius:10px;background:#fff;display:block}
+.pc .m6-ar span{font-size:13px;line-height:1.45;color:rgba(246,239,227,.78);align-self:end}
+.pc .m6-ar span b{display:block;font-family:var(--serif);font-weight:600;font-size:20px;color:#F6EFE3;margin-bottom:4px}
+.pc .m6-ar i{font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--am);align-self:start;margin-top:8px}
+.cel .pc .m6-ar{margin-top:18px;grid-template-columns:84px 1fr}
+.cel .pc .m6-ar img{width:84px;height:84px}
+/* enxoval: QR geral */
+.en2-ar{display:flex;align-items:center;gap:16px;width:max-content;margin:22px auto 0;padding:8px 22px 8px 8px;border-radius:14px;background:rgba(255,252,246,.8);border:1px solid rgba(156,122,60,.35);color:inherit;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.en2-ar:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(60,35,10,.14)}
+.en2-ar img{width:76px;height:76px;padding:4px;border-radius:8px;background:#fff;display:block}
+.en2-ar span{font-size:13px;line-height:1.4;max-width:360px;color:rgba(30,18,10,.72)}
+.en2-ar span b{display:block;font-family:var(--serif);font-weight:600;font-size:17px;color:var(--ink,#1e120a);margin-bottom:2px}
+.cel .en2-ar{width:auto}

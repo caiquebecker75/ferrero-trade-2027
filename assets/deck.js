@@ -106,6 +106,7 @@
   sum.addEventListener('click',e=>e.stopPropagation());
 
   /* toda imagem amplia */
+  $$('a[target=_blank]').forEach(l=>l.addEventListener('click',e=>e.stopPropagation()));
   $$('[data-amplia]').forEach(i=>i.addEventListener('click',e=>{e.stopPropagation();$('#cxImg').src=i.dataset.amplia||i.src;$('#cxImg').alt=i.alt||'';caixa.classList.add('aberta');}));
   caixa.addEventListener('click',e=>{e.stopPropagation();caixa.classList.remove('aberta');});
 
