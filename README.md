@@ -69,3 +69,6 @@ Renders novos de uma peça: ajuste a lista em `fonte/assets_pecas.py` e rode `py
 - Fotos de ponta (10), chão (7), ilha (5) e balcão (5) refeitas a partir de PEÇAS/<peça>/RENDER/*.jpg, sem a limpeza leve. Ordem: três quartos esq., frente, três quartos dir., depois os detalhes. Cards do enxoval com o três quartos esq. de cada peça.
 - Troca do miolo: APLIQUE-E2 <-> PRATELEIRAS-E2 limpos (diferença fora do miolo 0,09).
 - Script: scratchpad/scripts/renders_limpos.py (lista de arquivos e textos alternativos por peça).
+- Balcão: giro de 180° (DISPLAY DE BALCÃO/ANIMACAO/GIRO-QUADROS, 48 PNG com alfa sobre preto) em vaivém de 94 quadros 1125 x 900, deslocado para abrir no três quartos esq. (quadro original 12). Botão Giro antes de Fotos.
+- Kit de gôndola: stopper e faixa-stopper limpos (r15, PNG com alfa sobre preto). Wobbler em bandeira a entrar.
+- Script: scratchpad/scripts/giro_balcao_leves.py.

@@ -6,7 +6,7 @@
 <title>Ferrero Rocher × 75 LAB · Trade 2027 · PDV dos tabletes</title>
 <meta name="description" content="Proposta da 75 LAB para o PDV do lançamento dos tabletes Ferrero Rocher: ponta de gôndola, display de chão, ilha, display de balcão e kit de gôndola.">
 <meta name="robots" content="noindex">
-<meta name="versao" id="versaoDeck" content="20261217190617">
+<meta name="versao" id="versaoDeck" content="20261217194645">
 <script>
 (function(){var v=document.getElementById('versaoDeck').content;
 fetch('versao.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(n){n=(n||'').trim();
@@ -16,7 +16,7 @@ if(n&&n!==v&&new URLSearchParams(location.search).get('v')!==n){var q=new URLSea
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/deck.css?v=20261217190617">
+<link rel="stylesheet" href="assets/deck.css?v=20261217194645">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -334,12 +334,13 @@ if(n&&n!==v&&new URLSearchParams(location.search).get('v')!==n){var q=new URLSea
     <aside class="roteiro" hidden>A ilha leva o lançamento para o meio do corredor. Ela é blocada: três tamanhos, P, M e G, com a mesma base, e só a testeira muda. No chão, um adesivo dourado marca o território dos tabletes.</aside>
   </section>
 
-  <!-- display de balcão R06: fotos; o giro de 180° entra às 22h -->
+  <!-- display de balcão R06: giro de 180° (abre no três quartos esq.) e fotos -->
   <section class="tela escuro pc" data-titulo="Display de balcão" data-capitulo="As peças">
     <div class="marcas"><div class="par"><img class="fr-med" src="assets/marca/medalhao-p.webp" alt="Ferrero Rocher"><span class="x">×</span><img class="lab" src="assets/logos/logo-branco.svg" alt="75 LAB"></div></div>
     <div class="m6-palco anima" data-palco>
       <img class="m6-img" src="assets/pecas/balcao/f1.webp" alt="Display de balcão Ferrero Rocher">
-      <div class="m6-modos"><button class="m6-bt" data-modo="fotos">Fotos</button></div>
+      <div class="m6-seq" data-modo="giro" data-base="assets/pecas/balcao/giro/g" data-n="94" data-loop></div>
+      <div class="m6-modos"><button class="m6-bt" data-modo="giro">Giro</button><button class="m6-bt" data-modo="fotos">Fotos</button></div>
       <div class="m6-fotos">
         <button class="m6-th on" data-src="assets/pecas/balcao/f1.webp"><img src="assets/pecas/balcao/t1.webp" alt="Três quartos, esquerda"></button>
         <button class="m6-th" data-src="assets/pecas/balcao/f2.webp"><img src="assets/pecas/balcao/t2.webp" alt="Frente"></button>
@@ -620,6 +621,6 @@ if(n&&n!==v&&new URLSearchParams(location.search).get('v')!==n){var q=new URLSea
 </div></div>
 <div id="caixa" role="dialog" aria-label="Imagem ampliada"><button class="fechar">Fechar</button><img id="cxImg" alt=""></div>
 <div id="cursor"></div><div id="anel"></div>
-<script src="assets/deck.js?v=20261217190617"></script>
+<script src="assets/deck.js?v=20261217194645"></script>
 </body>
 </html>
