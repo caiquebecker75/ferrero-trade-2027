@@ -60,3 +60,4 @@ Renders novos de uma peça: ajuste a lista em `fonte/assets_pecas.py` e rode `py
 - Enxoval: cards do balcão e da ilha com a frente dos renders; nota com as quatro peças em render.
 - Chão: mais zoom (modularidade mostra 280 a 840 px do vídeo; palco, 250 a 860).
 - Gerado por scratchpad/scripts/assets_validacao.py e telas_validacao.py, com a limpeza leve de fonte/limpa_leve.py.
+- Chão: a vista de três quartos com a lateral Ao Leite (C1) passa a ser a 1ª foto e o card do enxoval; a frente (C2) vira a 2ª. Manter essa ordem nas fotos limpas.
