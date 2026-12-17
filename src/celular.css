@@ -5,7 +5,7 @@ html.cel,html.cel body{height:auto;overflow-x:hidden;overflow-y:auto;background:
 .cel #stage{position:static;width:auto;height:auto;margin:0;transform:none!important;overflow:visible}
 .cel .tela{position:relative;inset:auto;opacity:1;visibility:visible;transform:none;filter:none;transition:none;padding:22px 22px 34px;min-height:0;overflow:hidden}
 .cel .tela::before,.cel .grao,.cel #topoBt,.cel #rodape,.cel #cursor,.cel #anel,.cel #fala,.cel .clique{display:none!important}
-.cel .anima{opacity:1;transform:none;transition:none}
+.cel .anima{opacity:1;transform:none;transition:none;filter:none}
 .cel .ic .tr{stroke-dashoffset:0}
 .cel .marcas,.cel .miolo,.cel .fonte,.cel .texto,.cel .ab-num,.cel .ab-txt,.cel .cap-num,.cel .cap-txt,.cel .trilha,.cel .fim-g,.cel .fim .rodape{position:static;inset:auto;width:auto;max-width:100%}
 .cel .marcas{height:auto;margin-bottom:18px;flex-wrap:wrap;gap:8px}

@@ -74,3 +74,5 @@ Renders novos de uma peça: ajuste a lista em `fonte/assets_pecas.py` e rode `py
 - Script: scratchpad/scripts/giro_balcao_leves.py.
 - Kit de gôndola: stopper, faixa-stopper e wobbler em bandeira a partir de PEÇAS LEVES/RENDER/*.jpg; texto do wobbler atualizado (bandeira perpendicular, não cobre tablete).
 - Chão: troca das laterais nova (sem granulado, sem a lateral parada no topo), mesma câmera; o zoom continua (modularidade 280 a 840, palco 250 a 860).
+- Tela nova "Ponta de gôndola, peça por peça" (`src/s11b-ponta-pecas.html`), logo depois da ponta: componente de pontos da apresentação Sapólio adaptado ao tema. Render base em três quartos esquerda (`assets/pecas/ponta/pp/base.webp`, recorte 600 × 900 do R06 APLIQUE E1) e sete zooms dos renders R06 (`zoom-*.webp`), sem ampliar. As setas percorrem os pontos antes de mudar de tela. Textos só com o que já está na tela e no roteiro da ponta.
+- Wobbler volta a ser placa pendurada na canaleta por uma aba de PET. Celular: as entradas animadas não ficam mais desfocadas (`.cel .anima{filter:none}`).

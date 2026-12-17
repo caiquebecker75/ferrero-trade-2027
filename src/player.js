@@ -68,3 +68,30 @@
     quandoAtiva(sec,function(){s.carrega();t0=0;raf=requestAnimationFrame(loop);},function(){cancelAnimationFrame(raf);});
   });
 })();
+/* ===== ponta, peça por peça: pontos sobre o render (componente da apresentação Sapólio, adaptado ao deck) ===== */
+(function(){
+  var html=document.documentElement;
+  [].forEach.call(document.querySelectorAll('.tela.pp2'),function(t){
+    var dados=JSON.parse(t.querySelector('script.dados-fichas').textContent);
+    var quadro=t.querySelector('.pp2-quadro'),lista=t.querySelector('.pp2-lista'),box=t.querySelector('.pp2-conteudo'),zoom=t.querySelector('.pp2-zoom img'),k=-1;
+    function dd(n){return (n<10?'0':'')+n;}
+    dados.forEach(function(d){var im=new Image();im.src=d.zoom;});
+    dados.forEach(function(d,i){
+      var b=document.createElement('button');b.type='button';b.className='pto';b.textContent=i+1;b.style.left=d.x+'%';b.style.top=d.y+'%';b.setAttribute('aria-label',dd(i+1)+', '+d.tipo+': '+d.titulo);
+      b.addEventListener('click',function(e){e.stopPropagation();usa(i);});quadro.appendChild(b);
+      var c=document.createElement('button');c.type='button';c.innerHTML='<span>'+dd(i+1)+'</span>'+d.tipo;
+      c.addEventListener('click',function(e){e.stopPropagation();usa(i);});lista.appendChild(c);
+    });
+    function usa(i){
+      if(i===k)return;k=i;var d=dados[i];
+      [].forEach.call(quadro.querySelectorAll('.pto'),function(b,j){b.classList.toggle('on',j===i);});
+      [].forEach.call(lista.querySelectorAll('button'),function(b,j){b.classList.toggle('on',j===i);});
+      if(zoom.getAttribute('src')!==d.zoom){zoom.classList.add('sai');setTimeout(function(){zoom.src=d.zoom;zoom.classList.remove('sai');},180);}
+      box.innerHTML='<div class="conteudo"><span class="olho">'+dd(i+1)+' · '+d.tipo+'</span><h3>'+d.titulo+'</h3><p>'+d.texto+'</p><div class="mat">'+(d.mat||[]).map(function(m){return '<span>'+m+'</span>';}).join('')+'</div></div>';
+    }
+    usa(0);
+    t.__passo=function(dir){var n=k+dir;if(n<0||n>=dados.length)return false;usa(n);return true;};
+    var on=false;function chk(){var a=t.classList.contains('ativa');if(a&&!on){on=true;usa(html.dataset.dir==='-1'?dados.length-1:0);}else if(!a)on=false;}
+    new MutationObserver(chk).observe(t,{attributes:true,attributeFilter:['class']});chk();
+  });
+})();
