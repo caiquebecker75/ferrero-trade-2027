@@ -76,7 +76,7 @@
     $$('#sumLista button').forEach(b=>b.classList.toggle('atual',+b.dataset.i===n));
     history.replaceState(null,'','#'+(n+1));mostrarFala();marcaFio(t);
   }
-  function marcaFio(t){const p=+(t.dataset.parte||0);$$('#fio li').forEach(li=>{const k=+li.dataset.p;li.classList.toggle('on',k===p);li.classList.toggle('feito',k<p);});$('#fio').classList.toggle('some',!p);}
+  function marcaFio(t){if(!$('#fio'))return;const p=+(t.dataset.parte||0);$$('#fio li').forEach(li=>{const k=+li.dataset.p;li.classList.toggle('on',k===p);li.classList.toggle('feito',k<p);});$('#fio').classList.toggle('some',!p);}
   function entra(t){
     t.classList.remove('visivel');t.classList.add('ativa');
     t.querySelectorAll('[data-conta]').forEach(el=>{if(!el.closest('.painel'))contar(el);});

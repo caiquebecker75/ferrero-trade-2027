@@ -1,45 +1,31 @@
-# Ferrero × 75 LAB · Ferrero Rocher · Trade 2027
+# Ferrero Rocher × 75 LAB · Trade 2027 · PDV dos tabletes
 
-Proposta proativa da 75 LAB para a Ferrero (contato: Reinaldo Silva), entrega de 20/11/2026: o PDV inteligente de Ferrero Rocher, com enxoval modular, Códice, realidade aumentada, gestão de campo e piloto mensurável.
+Apresentação das peças de PDV do lançamento dos tabletes Ferrero Rocher (Ao Leite, Branco, 70% Dark e Noz-Pecã & Avelã), job FER001.
 
-- Apresentação: https://projetos.75lab.com.br/ferrero-trade-2027/
-- PDF: `ferrero-75lab-trade-2027.pdf` (capa com link e QR, uma página por aba)
-- Base: conversa no ChatGPT e o Google Doc "75LAB × Ferrero | Trade 2027, Planejamento estratégico v2.0".
+- No ar: https://projetos.75lab.com.br/ferrero-trade-2027/
+- Proposta anterior, de 19/11/2026 ("O PDV inteligente de Ferrero Rocher", 17 telas): preservada em `pdv-inteligente/` (https://projetos.75lab.com.br/ferrero-trade-2027/pdv-inteligente/) e no ramo `pdv-inteligente`.
 
-## Linguagem visual (v2)
-Identidade Ferrero Rocher sobre o motor 75 LAB: folha dourada com brilho em loop, chocolate, creme, Playfair Display nos títulos, Jost no texto, Space Mono nos rótulos. Elementos de marca desenhados por nós em SVG: o bombom dourado com medalhão oval, a forminha plissada (roseta girando), avelãs flutuando e brilhos. Cortina de transição dourada com o bombom e as duas marcas; entrada com foco, saída com subida.
+## Telas (padrão Bordon do modo cleitinho)
+1 Capa (composição do Mauricio em CAPA.psd, com o medalhão oficial e os elementos reais) · 2 Quem é a 75 LAB · 3 O key visual ·
+4 Ponta de gôndola R06 (giro arrastável + fotos) · 5 Display de chão (fotos R02 + troca das laterais) · 6 Ilha promocional · 7 Display de balcão ·
+8 Kit de gôndola (stopper, faixa-stopper, wobbler) · 9 Explore cada camada (QR + vídeo vertical no celular) · 10 Próximos passos e cartela da 75 LAB.
 
-## Espaços reservados para a equipe de design
-Salve o arquivo em `assets/slots/` com o nome abaixo (`.webp`, `.png`, `.jpg` ou `.svg`; vídeo em `.mp4`). Ele aparece sozinho no lugar reservado, sem mexer no HTML. Rode `python3 fonte/build.py` só se mudar o código.
+## Espaços reservados
+Salve o arquivo em `assets/slots/` com o nome abaixo; ele entra sozinho, sem mexer no HTML.
 
-| Nome do arquivo | Onde aparece | Tamanho sugerido |
+| Nome | Onde | Formato |
 |---|---|---|
-| `logo-ferrero` | topo das telas claras e douradas | altura 76 px, PNG/SVG sem fundo |
-| `logo-ferrero-claro` | topo das telas escuras | idem, versão clara |
-| `kv-capa` | capa, círculo central | 1240 × 1240 px (recorte circular) |
-| `foto-momento` | tela 5, insight (recorte em arco) | 920 × 1120 px |
-| `render-display-chao` | tela 9, enxoval | 1200 × 1520 px, PNG sem fundo |
-| `render-ponta-gondola` | tela 9 | idem |
-| `render-display-balcao` | tela 9 | idem |
-| `render-ilha` | tela 9 | idem |
-| `animacao-montagem` | tela 10, modularidade | MP4 16:9, 1360 × 764, loop, sem som |
+| `ilha.webp` | palco da tela 6 | 1125 × 900 (5:4), fundo do showroom |
+| `balcao.webp` | palco da tela 7 | idem |
+| `chao-troca.webp` ou `.mp4` | modo "Troca das laterais" da tela 5 | WebP animado ou MP4 900 × 720 |
+| `stopper.webp`, `faixa-stopper.webp`, `wobbler.webp` | abas da tela 8 | 4:3 |
+| `video-camadas.mp4` | celular da tela 9 | 9:16, loop, sem som |
+| `ar-ponta.svg`, `ar-chao.svg`, `ar-ilha.svg`, `ar-balcao.svg` | card "Veja em tamanho real" | QR em SVG |
 
-Referências 3D feitas no Blender pela 75 LAB (primeira versão): `assets/referencia/` e `fonte/blender/cena.py`.
-
-## Estrutura (17 telas)
-Fio no topo: Objetivo → Por quê → A ideia → Como → Prova.
-1 Capa · 2 Quem é a 75 LAB · 3 O objetivo · 4 Por que agora · 5 Insight · 6 Momentos de compra · 7 O problema na loja ·
-8 Experiência em Camadas · 9 O enxoval · 10 Modularidade · 11 Clusterização · 12 Códice · 13 Realidade aumentada ·
-14 Gestão de campo (abas) · 15 Como medimos · 16 Piloto · 17 Próximo passo.
+Renders novos de uma peça: ajuste a lista em `fonte/assets_pecas.py` e rode `python3 fonte/assets_pecas.py --so-pecas`.
 
 ## Como editar
-- Telas em `src/sNN-*.html`; estilos em `src/base.css` (motor), `src/tema.css` (identidade), `src/telas.css` (infográficos) e `src/celular.css`; navegação e espaços reservados em `src/deck.js`. A primeira versão está em `src/casa.css`, `src/quem.css` e `src/ferrero.css` (fora do build).
-- Montar: `python3 fonte/build.py` (gera `index.html`, `assets/deck.*`, `versao.txt` e confere travessão e texto provisório).
-- Conferências (Playwright de `ariuno-videos`, base `file://…/index.html`): `node fonte/miniaturas.mjs`, `node fonte/sobreposicao.mjs`, `node fonte/celular.mjs`.
-- PDF: `PAGINA=index.html node fonte/gerar-pdf.mjs file:///…/ferrero-trade-2027/ ferrero-75lab-trade-2027.pdf`.
-- Teclas: setas navegam, M abre o sumário, N mostra o roteiro de fala (o texto detalhado de cada tela está no roteiro).
-
-## Pendências antes de enviar ao cliente
-- Preencher os espaços do design (logos, KV, foto, renders e animação) com SKUs e embalagens oficiais.
-- Marcar o que da plataforma está disponível para demonstração ao vivo.
-- Confirmar cargo e alçada do Reinaldo.
+- Telas em `src/sNN-*.html`; estilo novo em `src/pecas.css` (sobre `base.css`, `tema.css`, `telas.css`, `celular.css`); player de giro e fotos em `src/player.js`.
+- Montar: `python3 fonte/build.py` (gera `index.html`, `assets/deck.*` e `versao.txt`, e confere travessão).
+- `?pdf=1` congela as telas para captura. Teclas: setas navegam, M abre o sumário, N mostra o roteiro de fala.
+- Logo: medalhão oficial em alta (3581 px, objeto "Ferrero" da CAPA.psd). Não há versão vetorial no Drive do job; se a Ferrero mandar o .ai/.svg, troque `assets/marca/medalhao*.webp`.
