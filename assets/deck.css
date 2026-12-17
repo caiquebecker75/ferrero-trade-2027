@@ -1111,3 +1111,4 @@ html.cel,html.cel body{height:auto;overflow-x:hidden;overflow-y:auto;background:
 .cel .cm-qr-luz{display:none}
 .cel .cm-cena{transform:none!important;zoom:.5;height:740px;width:700px;margin-top:24px}
 .cel .cm-stopper{left:0}
+.pdf .tela.ativa .cm-feixe,.pdf .tela.ativa .cm-qr-luz,.pdf .tela .cm-feixe,.pdf .tela .cm-qr-luz{opacity:1;animation:none}
