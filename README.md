@@ -52,3 +52,4 @@ Renders novos de uma peça: ajuste a lista em `fonte/assets_pecas.py` e rode `py
 - Ponta: Giro, Troca do miolo, Fotos. Chão: Troca das laterais (MP4 da R03), Fotos (7 renders da R03). Giro do chão a renderizar.
 - Kit de gôndola com os renders aprovados da PREVIA-01 (close + vista na gôndola, as duas ampliam). O PNG do stopper fica só na tela do QR.
 - Modularidade mostra o display de chão com a troca da lateral.
+- Zoom na troca do chão (modularidade e palco do chão): o vídeo corta os 145 px de cima, onde a lateral fica parada esperando; display e reflexo inteiros.

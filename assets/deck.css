@@ -1163,3 +1163,5 @@ html.cel,html.cel body{height:auto;overflow-x:hidden;overflow-y:auto;background:
 .pc .m6-palco .m6-anim.cheio{background:#000}
 .cel .lv-ctx{width:118px;right:10px;bottom:10px;border-radius:8px}
 .cel .lv-ctx span{font-size:8px;padding:3px 6px;left:5px;bottom:5px}
+/* zoom na troca do chão: corta o topo do vídeo (0 a 145 px de 900), onde a lateral fica parada esperando, e mantém display e reflexo inteiros */
+.md2-video.cheio>video,.pc .m6-anim.cheio>video{top:-20%;bottom:auto;height:124.14%}
