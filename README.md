@@ -72,3 +72,4 @@ Renders novos de uma peça: ajuste a lista em `fonte/assets_pecas.py` e rode `py
 - Balcão: giro de 180° (DISPLAY DE BALCÃO/ANIMACAO/GIRO-QUADROS, 48 PNG com alfa sobre preto) em vaivém de 94 quadros 1125 x 900, deslocado para abrir no três quartos esq. (quadro original 12). Botão Giro antes de Fotos.
 - Kit de gôndola: stopper e faixa-stopper limpos (r15, PNG com alfa sobre preto). Wobbler em bandeira a entrar.
 - Script: scratchpad/scripts/giro_balcao_leves.py.
+- Kit de gôndola: stopper, faixa-stopper e wobbler em bandeira a partir de PEÇAS LEVES/RENDER/*.jpg; texto do wobbler atualizado (bandeira perpendicular, não cobre tablete).
