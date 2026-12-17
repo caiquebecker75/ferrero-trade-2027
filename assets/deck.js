@@ -86,7 +86,7 @@
 
   $('#ant').addEventListener('click',e=>{e.stopPropagation();ir(atual-1);});
   $('#prox').addEventListener('click',e=>{e.stopPropagation();ir(atual+1);});
-  $$('[data-ir]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();ir(+b.dataset.ir);}));
+  $$('[data-ir]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const v=b.dataset.ir,n=isNaN(+v)?telas.findIndex(t=>t.dataset.titulo===v):+v;if(n>=0)ir(n);}));
   addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1),10);if(!isNaN(n))ir(n-1);});
 
   /* sumário (tecla M) */

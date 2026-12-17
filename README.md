@@ -37,3 +37,12 @@ Renders novos de uma peça: ajuste a lista em `fonte/assets_pecas.py` e rode `py
 - Player: cada quadro só é desenhado depois de decodificado por inteiro (bitmap), o canvas usa o tamanho real dos quadros e nunca aparece maior que o nativo na tela. O giro de 1600 × 1280 entra só trocando os arquivos.
 - Ponta ganhou o modo "Troca do miolo": `assets/slots/ponta-troca.webp`, fusão entre os renders R06 com aplique e R06 T1 com prateleiras, mesma câmera.
 - Enxoval com renders: `assets/slots/render-ponta-gondola.webp` e `render-display-chao.webp` (600 × 760).
+
+## Revisão crítica de 17/12, 17:50 (21 telas)
+
+- O KV saiu da tela própria e entrou na tela do insight, em quadro horizontal com legenda e botão Ampliar.
+- Realidade aumentada fundida na tela "Explore cada camada", como próximo nível por cluster (sem repetir "sem aplicativo").
+- Códice fundido na "Gestão de campo": ID único, os dois QRs e os sensores, com a nota das telas reais.
+- Modularidade com a animação da troca do miolo da ponta; kit de gôndola com o render real do stopper.
+- Enxoval: cada card leva à tela da peça (`data-ir` aceita o título da tela); "Régua" virou "Faixa-stopper".
+- Telas tiradas do deck ficam em `src/_fora/` (KV, Códice, AR).
