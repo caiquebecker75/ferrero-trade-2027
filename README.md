@@ -73,3 +73,4 @@ Renders novos de uma peça: ajuste a lista em `fonte/assets_pecas.py` e rode `py
 - Kit de gôndola: stopper e faixa-stopper limpos (r15, PNG com alfa sobre preto). Wobbler em bandeira a entrar.
 - Script: scratchpad/scripts/giro_balcao_leves.py.
 - Kit de gôndola: stopper, faixa-stopper e wobbler em bandeira a partir de PEÇAS LEVES/RENDER/*.jpg; texto do wobbler atualizado (bandeira perpendicular, não cobre tablete).
+- Chão: troca das laterais nova (sem granulado, sem a lateral parada no topo), mesma câmera; o zoom continua (modularidade 280 a 840, palco 250 a 860).
