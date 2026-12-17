@@ -53,3 +53,10 @@ Renders novos de uma peça: ajuste a lista em `fonte/assets_pecas.py` e rode `py
 - Kit de gôndola com os renders aprovados da PREVIA-01 (close + vista na gôndola, as duas ampliam). O PNG do stopper fica só na tela do QR.
 - Modularidade mostra o display de chão com a troca da lateral.
 - Zoom na troca do chão (modularidade e palco do chão): o vídeo corta os 145 px de cima, onde a lateral fica parada esperando; display e reflexo inteiros.
+
+## Versão de validação 17/12 · 18h45
+- Ilha (tela 12): fotos da R04 losangos (ILHA/PREVIA-05, versões flat). Balcão (tela 13): fotos da R06 (DISPLAY DE BALCÃO/PREVIA-07); o giro de 180° entra às 22h.
+- Ponta: fotos 8 a 10 com o miolo de prateleiras sem a barra (PONTA DE GÔNDOLA/PREVIA-07); troca do miolo refeita com o E2 novo (26 quadros).
+- Enxoval: cards do balcão e da ilha com a frente dos renders; nota com as quatro peças em render.
+- Chão: mais zoom (modularidade mostra 280 a 840 px do vídeo; palco, 250 a 860).
+- Gerado por scratchpad/scripts/assets_validacao.py e telas_validacao.py, com a limpeza leve de fonte/limpa_leve.py.
