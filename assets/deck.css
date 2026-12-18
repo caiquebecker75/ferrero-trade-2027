@@ -957,9 +957,9 @@ html.cel,html.cel body{height:auto;overflow-x:hidden;overflow-y:auto;background:
 .pc .m6-th:hover{transform:translateY(-3px)}
 .pc .m6-th.on{border-color:var(--am)}
 .pc .m6-palco .m6-anim{position:absolute;inset:0;border-radius:0;display:none;z-index:3;--fit:contain;background:#000}
-.pc .m6-palco.troca .m6-anim{display:grid}
+.pc .m6-palco .m6-anim.on{display:grid}
 .pc .m6-palco .m6-anim>img,.pc .m6-palco .m6-anim>video{animation:none}
-.pc .m6-palco.troca .m6-img{visibility:hidden}
+.pc .m6-palco.anim .m6-img{visibility:hidden}
 /* peça ainda em modelagem: o palco inteiro é o espaço reservado */
 .pc .m6-palco.pc-reserva{background:repeating-linear-gradient(135deg,rgba(201,164,92,.06) 0 14px,transparent 14px 28px),#120a05;border:1.5px dashed rgba(214,186,120,.45);box-shadow:none;--fit:contain}
 .pc .m6-palco.pc-reserva figcaption b{font-size:34px}
@@ -1098,9 +1098,9 @@ html.cel,html.cel body{height:auto;overflow-x:hidden;overflow-y:auto;background:
 
 /* ponta: legenda da troca do miolo */
 .pc .pt-leg{position:absolute;left:24px;bottom:24px;z-index:4;display:none;align-items:center;gap:10px;padding:10px 16px;border:1px solid rgba(212,175,106,.35);border-radius:999px;background:rgba(12,7,4,.72);backdrop-filter:blur(6px);font:500 13px/1 var(--sans,inherit);color:#efe2c4;letter-spacing:.02em}
-.pc .pt-leg b{font-weight:600;color:#d4af6a;text-transform:uppercase;letter-spacing:.14em;font-size:11px;margin-right:4px}
+.pc .pt-leg b{white-space:nowrap;font-weight:600;color:#d4af6a;text-transform:uppercase;letter-spacing:.14em;font-size:11px;margin-right:4px}
 .pc .pt-leg i{font-style:normal;color:#d4af6a;font-size:16px}
-.pc .m6-palco.troca .pt-leg{display:flex}
+.pc .pt-leg.on{display:flex}
 
 /* tela do QR: stopper real em perspectiva no lugar do painel provisório (PNG com fundo transparente, sem esticar) */
 .cm-stopper{position:absolute;left:-35px;top:64px;width:323px;height:auto;filter:drop-shadow(0 34px 40px rgba(0,0,0,.55)) drop-shadow(0 6px 10px rgba(0,0,0,.35))}
@@ -1158,7 +1158,7 @@ html.cel,html.cel body{height:auto;overflow-x:hidden;overflow-y:auto;background:
 .lv-ctx span{position:absolute;left:8px;bottom:8px;padding:5px 9px;border-radius:999px;background:rgba(12,7,4,.78);font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#efe2c4}
 .md2-video,.md2-video.cheio{background:#000;width:680px;justify-self:stretch}
 /* vídeo vertical da troca (chão R03): no tamanho dele, centrado, com fade nas laterais para as luzes não cortarem */
-.md2-video.cheio>video,.pc .m6-anim.cheio>video{left:50%;right:auto;width:auto;height:100%;max-width:none;transform:translateX(-50%);animation:none;object-fit:contain;
+.md2-video.cheio>video,.pc .m6-anim[data-slot=chao-troca].cheio>video{left:50%;right:auto;width:auto;height:100%;max-width:none;transform:translateX(-50%);animation:none;object-fit:contain;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
 .pc .m6-palco .m6-anim.cheio{background:#000}
 .cel .lv-ctx{width:118px;right:10px;bottom:10px;border-radius:8px}
@@ -1167,7 +1167,7 @@ html.cel,html.cel body{height:auto;overflow-x:hidden;overflow-y:auto;background:
 /* modularidade: mostra 280 a 840 px dos 900 do vídeo */
 .md2-video.cheio>video{top:-50%;bottom:auto;height:160.71%}
 /* palco do chão: mostra 250 a 860 px */
-.pc .m6-anim.cheio>video{top:-40.98%;bottom:auto;height:147.54%}
+.pc .m6-anim[data-slot=chao-troca].cheio>video{top:-40.98%;bottom:auto;height:147.54%}
 
 /* AR: QR da peça, clicável, no lugar do "em produção" */
 .pc .m6-ar{margin-top:auto;flex:none;display:grid;grid-template-columns:104px 1fr;grid-template-rows:auto auto;column-gap:18px;align-items:center;padding:12px 18px 12px 12px;border-radius:14px;
@@ -1219,3 +1219,5 @@ html.cel,html.cel body{height:auto;overflow-x:hidden;overflow-y:auto;background:
 .cel .pp2-cab h2{font-size:32px}
 .cel .pp2-g{display:flex;flex-direction:column;gap:16px;margin-top:16px}
 .cel .pp2-quadro{height:auto;width:100%}
+/* animação no quadro inteiro (5:4, mesma câmera do giro): ocupa o palco sem recorte */
+.pc .m6-anim.inteiro.cheio>video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:none;animation:none;-webkit-mask-image:none;mask-image:none}

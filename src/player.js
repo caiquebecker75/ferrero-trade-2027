@@ -17,6 +17,11 @@
   document.querySelectorAll('[data-palco]').forEach(function(pl){
     var sec=pl.closest('.tela'),img=pl.querySelector('.m6-img'),cv=document.createElement('canvas');cv.className='m6-cv';cv.width=900;cv.height=720;img.after(cv);
     var ctx=cv.getContext('2d'),carga=pl.querySelector('.m6-carga i'),bts=[].slice.call(pl.querySelectorAll('.m6-bt'));
+    var anims=[].slice.call(pl.querySelectorAll('.m6-anim')),legs=[].slice.call(pl.querySelectorAll('.pt-leg'));
+    anims.concat(legs).forEach(function(a){if(!a.dataset.modo)a.dataset.modo='troca';});
+    anims.forEach(function(a){var b=bts.filter(function(x){return x.dataset.modo===a.dataset.modo;})[0];if(!b||!b.hidden)return;
+      function v(){b.hidden=!a.classList.contains('cheio');}v();new MutationObserver(v).observe(a,{attributes:true,attributeFilter:['class']});});
+    function vis(){return bts.filter(function(b){return !b.hidden;});}
     var seqs={};[].forEach.call(pl.querySelectorAll('.m6-seq'),function(d){seqs[d.dataset.modo]={s:Seq(d.dataset.base,+d.dataset.n),loop:d.hasAttribute('data-loop')};});
     var mont=pl.querySelector('.m6-mont'),rg=mont&&mont.querySelector('input'),play=mont&&mont.querySelector('.m6-play'),ets=mont?[].slice.call(mont.querySelectorAll('.m6-et button')):[];
     var modo=null,raf=0,ativo=false,fi=0,tUlt=0,tocando=false,dir=1,arr=null,pausaAte=0,ultimo=-1;
@@ -35,13 +40,16 @@
     function progresso(s){if(modo&&seqs[modo]&&seqs[modo].s===s){carga.style.width=(s.ok/s.n*100)+'%';pl.classList.toggle('pronto',s.ok>=s.n);}}
     Object.keys(seqs).forEach(function(m){seqs[m].s.cb.push(progresso);});
     function escolhe(m){modo=m;ultimo=-1;bts.forEach(function(b){b.classList.toggle('on',b.dataset.modo===m);});
-      pl.classList.remove('giro','ilha','mont','fotos','troca','seq','pronto');pl.classList.add(m);
+      pl.classList.remove('giro','ilha','mont','fotos','troca','placas','anim','seq','pronto');pl.classList.add(m);
+      var an=false;anims.forEach(function(a){var on=a.dataset.modo===m,v=a.querySelector('video');a.classList.toggle('on',on);if(on)an=true;
+        if(v&&!pdf){if(on){try{v.currentTime=0;}catch(_){}v.play().catch(function(){});}else v.pause();}});
+      legs.forEach(function(l){l.classList.toggle('on',l.dataset.modo===m);});if(an)pl.classList.add('anim');
       if(m==='fotos'){var th=pl.querySelector('.m6-th.on')||pl.querySelector('.m6-th');if(th)img.src=th.dataset.src;return;}
       var q=seqs[m];if(!q)return;pl.classList.add('seq');q.s.carrega();progresso(q.s);
       if(q.loop){fi=0;}else{fi=0;dir=1;icone(true);}
       desenha(q.s,fi);}
     bts.forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();escolhe(b.dataset.modo);});});
-    sec.__passo=function(d){var i=-1;bts.forEach(function(b,k){if(b.dataset.modo===modo)i=k;});var k=i+d;if(i<0||k<0||k>=bts.length)return false;escolhe(bts[k].dataset.modo);return true;};
+    sec.__passo=function(d){var vb=vis(),i=-1;vb.forEach(function(b,k){if(b.dataset.modo===modo)i=k;});var k=i+d;if(i<0||k<0||k>=vb.length)return false;escolhe(vb[k].dataset.modo);return true;};
     [].forEach.call(pl.querySelectorAll('.m6-th'),function(b){b.addEventListener('click',function(e){e.stopPropagation();[].forEach.call(pl.querySelectorAll('.m6-th'),function(x){x.classList.toggle('on',x===b);});img.src=b.dataset.src;});});
     if(rg){rg.addEventListener('input',function(e){e.stopPropagation();icone(false);fi=+rg.value;});rg.addEventListener('click',para);rg.addEventListener('pointerdown',para);}
     if(play)play.addEventListener('click',function(e){e.stopPropagation();var s=seqs.mont.s;if(tocando){icone(false);return;}if(fi>=s.n-1)fi=0;dir=1;icone(true);});
@@ -53,7 +61,7 @@
     pl.addEventListener('pointerup',solta);pl.addEventListener('pointercancel',solta);
     ['click','touchstart','touchend'].forEach(function(ev){pl.addEventListener(ev,para,{passive:true});});
     if(pdf)return;
-    quandoAtiva(sec,function(){ativo=true;tUlt=0;nativo();escolhe(bts[document.documentElement.dataset.dir==='-1'?bts.length-1:0].dataset.modo);
+    quandoAtiva(sec,function(){ativo=true;tUlt=0;nativo();var vb=vis();escolhe(vb[document.documentElement.dataset.dir==='-1'?vb.length-1:0].dataset.modo);
         Object.keys(seqs).forEach(function(m,i){setTimeout(function(){if(ativo)seqs[m].s.carrega();},1200+i*1500);});raf=requestAnimationFrame(loop);},
       function(){ativo=false;cancelAnimationFrame(raf);icone(false);});
   });
